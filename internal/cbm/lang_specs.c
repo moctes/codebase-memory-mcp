@@ -70,6 +70,7 @@ extern const TSLanguage *tree_sitter_lean(void);
 extern const TSLanguage *tree_sitter_form(void);
 extern const TSLanguage *tree_sitter_magma(void);
 extern const TSLanguage *tree_sitter_wolfram(void);
+extern const TSLanguage *tree_sitter_pascal(void);
 
 // -- Empty sentinel --
 static const char *empty_types[] = {NULL};
@@ -709,6 +710,19 @@ static const char *wolfram_module_types[] = {"source_file", NULL};
 static const char *wolfram_call_types[] = {"apply", NULL};
 static const char *wolfram_import_types[] = {"get_top", NULL};
 
+// ==================== PASCAL ====================
+static const char *pascal_func_types[] = {"defProc", "declProc", NULL};
+static const char *pascal_class_types[] = {"declClass", "declIntf", "declHelper", "declMetaClass",
+                                            NULL};
+static const char *pascal_field_types[] = {"declField", "declProp", NULL};
+static const char *pascal_module_types[] = {"unit", "program", "library", NULL};
+static const char *pascal_call_types[] = {"exprCall", NULL};
+static const char *pascal_import_types[] = {"declUses", NULL};
+static const char *pascal_branch_types[] = {"if", "ifElse", "case", NULL};
+static const char *pascal_var_types[] = {"declVar", "declConst", NULL};
+static const char *pascal_assign_types[] = {"assignment", "varAssignDef", NULL};
+static const char *pascal_throw_types[] = {"raise", NULL};
+
 // ==================== NEW LANG ENV ACCESS ====================
 static const char *julia_env_funcs[] = {"ENV", NULL};
 static const char *nix_env_funcs[] = {"builtins.getEnv", NULL};
@@ -1051,6 +1065,12 @@ static const CBMLangSpec lang_specs[CBM_LANG_COUNT] = {
     {CBM_LANG_K8S, empty_types, empty_types, empty_types, yaml_module_types, empty_types,
      empty_types, empty_types, empty_types, empty_types, empty_types, empty_types, NULL,
      empty_types, NULL, NULL},
+
+    // CBM_LANG_PASCAL
+    {CBM_LANG_PASCAL, pascal_func_types, pascal_class_types, pascal_field_types,
+     pascal_module_types, pascal_call_types, pascal_import_types, empty_types,
+     pascal_branch_types, pascal_var_types, pascal_assign_types, pascal_throw_types,
+     NULL, empty_types, NULL, NULL},
 };
 
 const CBMLangSpec *cbm_lang_spec(CBMLanguage lang) {
@@ -1193,6 +1213,8 @@ const TSLanguage *cbm_ts_language(CBMLanguage lang) {
     case CBM_LANG_KUSTOMIZE:
     case CBM_LANG_K8S:
         return tree_sitter_yaml();
+    case CBM_LANG_PASCAL:
+        return tree_sitter_pascal();
     default:
         return NULL;
     }

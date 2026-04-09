@@ -187,6 +187,12 @@ static const ext_entry_t EXT_TABLE[] = {
     {".ml", CBM_LANG_OCAML},
     {".mli", CBM_LANG_OCAML},
 
+    /* Pascal */
+    {".dpr", CBM_LANG_PASCAL},
+    {".lpr", CBM_LANG_PASCAL},
+    {".pas", CBM_LANG_PASCAL},
+    {".pp",  CBM_LANG_PASCAL},
+
     /* Perl */
     {".pl", CBM_LANG_PERL},
     {".pm", CBM_LANG_PERL},
